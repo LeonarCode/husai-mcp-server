@@ -25,7 +25,12 @@ export const postService = {
     return post;
   },
 
-  async createDraft(input: { destinationId: number; title: string; content: string }) {
+  async createDraft(input: {
+    destinationId: number;
+    title: string;
+    content: string;
+    plannedDate?: string;
+  }) {
     const destination = await destinationRepository.findById(input.destinationId);
     if (!destination) throw new ServiceError(`Destination #${input.destinationId} not found.`);
 
@@ -36,6 +41,7 @@ export const postService = {
       destinationId: destination.id,
       title,
       content,
+      plannedDate: input.plannedDate ? new Date(input.plannedDate) : null,
     });
     return this.get(created.id);
   },

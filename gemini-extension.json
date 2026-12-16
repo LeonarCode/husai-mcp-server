@@ -1,0 +1,12 @@
+{
+  "name": "husai-mcp-server",
+  "version": "1.0.0",
+  "description": "Tourism destinations and content posts MCP server (Node.js, Prisma, SQLite)",
+  "mcpServers": {
+    "husai": {
+      "command": "node",
+      "args": ["${extensionPath}/dist/index.js"],
+      "cwd": "${extensionPath}"
+    }
+  }
+}

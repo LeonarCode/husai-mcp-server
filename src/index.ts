@@ -1,9 +1,8 @@
-import "dotenv/config";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { createMcpServer } from "./mcp-server/server.js";
 
+// Stdio: stdout ay para sa JSON-RPC lang, kaya walang dotenv dito. Stderr lang ang pang-log.
 const server = createMcpServer();
 await server.connect(new StdioServerTransport());
 
-// Stdio: stderr lang ang pwedeng gamitin pang-log. Huwag console.log.
 console.error("husai-mcp-server running (stdio)");
