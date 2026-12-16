@@ -13,3 +13,4 @@ database.db
 .agents/skills/
 .claude/skills/
 .windsurf/skills/
+skills-lock.json
