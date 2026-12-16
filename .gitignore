@@ -6,3 +6,7 @@ node_modules
 src/generated
 
 database.db
+
+.agents
+.claude
+.windsurf
