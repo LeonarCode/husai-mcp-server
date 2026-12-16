@@ -104,8 +104,10 @@ export function createMcpServer() {
       inputSchema: createDraftInput.shape,
       annotations: CREATE,
     },
-    ({ destination_id, title, content }) =>
-      runTool(() => postService.createDraft({ destinationId: destination_id, title, content })),
+        ({ destination_id, title, content, plannedDate }) =>
+      runTool(() =>
+        postService.createDraft({ destinationId: destination_id, title, content, plannedDate }),
+      ),
   );
 
   server.registerTool(

@@ -23,7 +23,9 @@ export const createDraftInput = z.object({
   destination_id: z.number().int().positive().describe("Destination na paksa ng post"),
   title: z.string().max(150).describe("Post title"),
   content: z.string().max(10000).describe("Post body"),
-  plannedDate: z.iso.datetime().optional().describe("Optional planned date for the post"),
+    plannedDate: z.iso.datetime({ offset: true })
+    .optional()
+    .describe("Optional planned date/time in ISO 8601 with timezone, e.g. 2026-12-20T09:00:00+08:00 or 2026-12-20T01:00:00Z"),
 });
 
 export const updateDraftInput = z.object({

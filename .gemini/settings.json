@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "husai-remote": {
+      "url": "https://unfretted-devona-peaky.ngrok-free.dev/mcp",
+      "type": "http",
+      "headers": {
+        "Authorization": "Bearer f40c3e17bf8392f9448244d935d6cbc1950b0081ab7a7517"
+      }
+    }
+  }
+}
