@@ -5,6 +5,9 @@ node_modules
 /src/generated/prisma
 src/generated
 
+/dist/generated/prisma
+dist/generated
+
 database.db
 
 .agents
@@ -15,4 +18,4 @@ database.db
 .windsurf/skills/
 skills-lock.json
 
-dist
+briefs/*.md

@@ -14,6 +14,8 @@ import {
 } from "../models/post.model.js";
 import { destinationService } from "../services/destination.service.js";
 import { postService } from "../services/post.service.js";
+import { getVisualBriefInput, listVisualBriefsInput } from "../models/brief.model.js";
+import { briefService } from "../services/brief.service.js";
 
 const READ = { readOnlyHint: true } as const;
 const CREATE = { readOnlyHint: false, destructiveHint: false } as const;
@@ -119,6 +121,30 @@ export function createMcpServer() {
       annotations: UPDATE,
     },
     ({ id, title, content }) => runTool(() => postService.updateDraft({ id, title, content })),
+  );
+    // ---------- Visual Briefs ----------
+  server.registerTool(
+    "list_visual_briefs",
+    {
+      title: "List visual briefs",
+      description:
+        "List the available Visual Briefs (creative direction for promotional images and content) and the subjects each one applies to. Call this FIRST whenever the user wants a promotional image, poster or social post, then choose the brief whose applicability matches the subject.",
+      inputSchema: listVisualBriefsInput.shape,
+      annotations: READ,
+    },
+    ({ keyword }) => runTool(() => briefService.list(keyword)),
+  );
+
+  server.registerTool(
+    "get_visual_brief",
+    {
+      title: "Get visual brief",
+      description:
+        "Get the full text of one Visual Brief. Follow it when creating the image: use the photos the user uploaded in this chat as the authentic subject references, preserve the real subject's appearance, and apply the brief's palette, treatment, layout and constraints. Do not ask the user to paste the brief.",
+      inputSchema: getVisualBriefInput.shape,
+      annotations: READ,
+    },
+    ({ id }) => runTool(() => briefService.get(id)),
   );
 
   return server;
